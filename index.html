@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- AOS (scroll animations) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- tsParticles (interactive particles) -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3/tsparticles.bundle.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#0b1020;           /* deep midnight */
+      --panel:#0f1730;        /* card background */
+      --text:#e9f1ff;         /* near-white */
+      --muted:#b7c3e0;        /* muted text */
+      --brand:#67e8f9;        /* cyan */
+      --brand-2:#a78bfa;      /* violet */
+      --accent:#22d3ee;       /* cyan-500 */
+      --ring: 0 0 0 3px rgba(103,232,249,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--text);
+      background: radial-gradient(1200px 1200px at 80% -10%, rgba(103,232,249,.12) 0%, transparent 60%),
+                  radial-gradient(1200px 1200px at -10% 20%, rgba(167,139,250,.12) 0%, transparent 60%),
+                  var(--bg);
+      scroll-behavior:smooth;
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+
+    /* Header / Navbar */
+    header{
+      position:fixed; inset:0 0 auto 0; height:70px; display:flex; align-items:center; z-index:1000;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: linear-gradient(to right, rgba(15,23,48,.75), rgba(10,16,32,.55));
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      padding:0 18px;
+    }
+    .brand{font-family:'Montserrat',sans-serif; font-weight:700; letter-spacing:.5px; font-size:1.05rem}
+    .brand .dot{color:var(--brand)}
+    nav{margin-left:auto}
+    .nav-links{display:flex; gap:22px; align-items:center}
+    .nav-links a{padding:10px 12px; border-radius:12px; color:var(--muted); font-weight:600; font-size:.95rem; transition:.2s}
+    .nav-links a.active,.nav-links a:hover{color:var(--text); background:rgba(103,232,249,.12); box-shadow:var(--ring)}
+    .hamburger{display:none; font-size:1.4rem; padding:8px 10px; border-radius:12px; border:1px solid rgba(255,255,255,.1)}
+
+    /* Sections */
+    section{min-height:100vh; padding:120px 6vw 80px; position:relative}
+    .section-title{font-family:'Montserrat',sans-serif; font-size:2rem; margin:0 0 18px}
+    .section-sub{color:var(--muted); margin-bottom:28px}
+
+    /* Hero */
+    #home{display:grid; place-items:center; text-align:center}
+    .hero-wrap{position:relative; width:min(1100px,92vw)}
+    .floating-blob{position:absolute; inset:auto auto -90px -90px; width:340px; height:340px; border-radius:50%; filter: blur(40px); opacity:.6; background: conic-gradient(from 180deg at 50% 50%, rgba(103,232,249,.5), rgba(167,139,250,.45), rgba(34,211,238,.55), rgba(103,232,249,.5)); animation:blob 18s ease-in-out infinite}
+    .floating-blob.blob-2{inset:-110px -80px auto auto; width:260px; height:260px; animation-duration:22s}
+    @keyframes blob{0%{transform: translate(0,0) scale(1)} 33%{transform: translate(30px,-20px) scale(1.08)} 66%{transform: translate(-20px,35px) scale(.95)} 100%{transform: translate(0,0) scale(1)}}
+
+   .profile {
+  width: 600px;   /* bigger size */
+  height: 600px;  /* bigger size */
+  margin-inline: auto;
+  position: relative;
+  box-shadow: 0 15px 50px rgba(103,232,249,.35),
+              inset 0 0 0 5px rgba(255,255,255,.05);
+  overflow: hidden;
+  transform: translateZ(0);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border-radius: 20px; /* smoother rounded-square */
+}
+
+.profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+
+
+      
+    
+    .profile::before{content:""; position:absolute; inset:-15px; border-radius:50%; background: radial-gradient(120px 120px at 30% 20%, rgba(103,232,249,.55), transparent 60%), radial-gradient(120px 120px at 70% 80%, rgba(167,139,250,.55), transparent 60%); filter: blur(20px); opacity:.6; animation:pulse 2.8s ease-in-out infinite alternate}
+    @keyframes pulse{from{transform:scale(.98)} to{transform:scale(1.02)}}
+    .profile img{width:100%; height:100%; object-fit:cover; display:block}
+
+    .hero-title{font-family:'Montserrat',sans-serif; font-size:clamp(2rem, 5vw, 3.4rem); margin:18px 0 8px; letter-spacing:.3px}
+    .hero-sub{color:var(--muted); font-size:1.05rem; max-width:720px; margin:0 auto 18px}
+
+    .cta{display:flex; gap:12px; justify-content:center; margin-top:16px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.14); font-weight:700; letter-spacing:.2px; transition:.2s; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03))}
+    .btn:hover{transform:translateY(-2px); box-shadow:var(--ring)}
+    .btn.primary{background:linear-gradient(90deg, rgba(103,232,249,.25), rgba(167,139,250,.25)); border-color:transparent}
+
+    /* About */
+    .about-grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:20px}
+    .timeline{display:grid; gap:16px}
+    .tl{display:grid; grid-template-columns: 120px 1fr; gap:12px; align-items:start}
+    .tl .when{color:var(--muted); font-weight:700}
+
+    /* Skills */
+    .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+    .skill{padding:16px; border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08)}
+    .skill h4{margin:0 0 10px}
+    .bar{height:10px; background:rgba(255,255,255,.12); border-radius:999px; overflow:hidden}
+    .bar span{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, var(--brand), var(--brand-2)); transition:width 1s ease}
+
+    /* Assignments */
+    .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+    .assignment{padding:18px; border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08); display:flex; flex-direction:column; gap:12px}
+    .assignment .meta{color:var(--muted); font-size:.9rem}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+    .gallery img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; border:1px solid rgba(255,255,255,.08); cursor:zoom-in; transition:transform .2s}
+    .gallery img:hover{transform:scale(1.02)}
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.75); display:none; align-items:center; justify-content:center; z-index:1002}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(92vw,1100px); max-height:82vh; border-radius:16px}
+
+    /* Certificates */
+    .certs{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+    .cert{padding:16px; border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08)}
+    .cert h4{margin:0}
+    .cert p{margin:.4rem 0 0; color:var(--muted)}
+
+    /* Footer */
+    footer{padding:30px 6vw 60px; color:var(--muted); border-top:1px solid rgba(255,255,255,.08); text-align:center}
+    .socials{display:flex; gap:12px; justify-content:center; margin-top:10px}
+    .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:12px; border:1px solid rgba(255,255,255,.14)}
+    .icon-btn:hover{box-shadow:var(--ring)}
+
+    /* Responsive nav */
+    @media (max-width: 900px){
+      .about-grid{grid-template-columns:1fr}
+      .hamburger{display:inline-flex; margin-left:auto}
+      nav{position:fixed; top:70px; right:16px; left:16px; background:linear-gradient(180deg, rgba(15,23,48,.95), rgba(10,16,32,.92)); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:12px; display:none}
+      nav.open{display:block}
+      .nav-links{flex-direction:column; gap:8px}
+      .nav-links a{display:block}
+    }
+
+    /* Particles canvas behind content */
+    #tsparticles{position:fixed; inset:0; z-index:0}
+    main, header, footer{position:relative; z-index:1}
+  </style>
+</head>
+<body>
+  <!-- Interactive particles background -->
+  <div id="tsparticles"></div>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="brand">Lalit Bisht<span class="dot">•</span> Portfolio</div>
+    <button class="hamburger" id="menuBtn" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+    <nav id="nav">
+      <div class="nav-links" role="navigation">
+  
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects" class="active">Projects</a>
+  <a href="#assignments">Assignments</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#certificates">Certificates</a>
+</div>
+
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME / HERO -->
+    <section id="home" aria-label="Home section">
+      <div class="hero-wrap" data-aos="fade-up">
+        <div class="floating-blob"></div>
+        <div class="floating-blob blob-2"></div>
+
+        <div class="profile" aria-label="Profile picture">
+          <!-- Replace profile.jpg with your own image -->
+          <img src="IMG_20250818_184807(1)(1).jpg" alt="Profile Picture" />" alt />
+        </div>
+        <h1 class="hero-title">Hi, I'm Lalit — <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">B.Tech CSE (2nd Year)</span></h1>
+        <p class="hero-sub">Aspiring software developer focused on <strong>clean code</strong>, <strong>algorithms</strong>, and <strong>user‑centric design</strong>. I love building neat C projects and slick web interfaces.</p>
+
+        <div class="cta">
+          <a class="btn primary" href="#assignments"><i class="fa-solid fa-diagram-project"></i> View Assignments</a>
+          <a class="btn" href="#certificates"><i class="fa-solid fa-award"></i> Certificates</a>
+          <a class="btn" href="mailto:lalit97584@gmail.com"><i class="fa-solid fa-envelope"></i> Contact</a>
+        </div>
+      </div>
+    </section>
+   
+
+    <!-- ABOUT -->
+    <section id="about" aria-label="About section">
+      <h2 class="section-title" data-aos="fade-right">About Me</h2>
+      <p class="section-sub" data-aos="fade-right" data-aos-delay="80">Quick intro, interests, and academic journey.</p>
+      <div class="about-grid">
+        <div class="card" data-aos="fade-up">
+          <p>I'm a Computer Science undergraduate with a passion for low‑level programming and visually polished frontends. Right now I'm improving my C skills through <em>file handling</em> based projects and learning practical data structures/algorithms.</p>
+          <p>Goals for this year: contribute to open‑source, complete a few <strong>systems programming</strong> mini‑projects, and build an impressive portfolio.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80">
+          <div class="timeline">
+            <div class="tl"><div class="when">2025 — Present</div><div>2nd Year, B.Tech CSE — Exploring DSA & Web</div></div>
+
+            <div class="tl"><div class="when">Future</div><div>Internship hunt, hackathons, and publishing projects on GitHub</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-label="Skills section">
+      <h2 class="section-title" data-aos="fade-right">Skills</h2>
+      <p class="section-sub" data-aos="fade-right" data-aos-delay="80">What I use to build fast, reliable projects.</p>
+
+      <div class="skills-grid" data-aos="fade-up">
+        <div class="skill">
+          <h4>C Programming</h4>
+          <div class="bar"><span data-skill="88"></span></div>
+        </div>
+        <div class="skill">
+          <h4>Data Structures & Algorithms</h4>
+          <div class="bar"><span data-skill="72"></span></div>
+        </div>
+        <div class="skill">
+          <h4>HTML & CSS</h4>
+          <div class="bar"><span data-skill="92"></span></div>
+        </div>
+        <div class="skill">
+          <h4>JavaScript (Basics)</h4>
+          <div class="bar"><span data-skill="68"></span></div>
+        </div>
+        <div class="skill">
+          <h4>Git & GitHub</h4>
+          <div class="bar"><span data-skill="75"></span></div>
+        </div>
+      </div>
+    </section>
+<!-- PROJECTS -->
+<section id="projects" aria-label="Projects section">
+  <h2 class="section-title" data-aos="fade-right">Projects</h2>
+  <p class="section-sub" data-aos="fade-right" data-aos-delay="80">
+    A selection of my recent works — from academic builds to personal experiments.
+  </p>
+
+  <div class="cards" data-aos="fade-up">
+    <article class="assignment">
+      <h3>Portfolio Website</h3>
+      <p class="meta">HTML • CSS • JavaScript • AOS Animations</p>
+      <p>
+        A responsive and interactive portfolio site to showcase my skills, assignments, and certificates. Includes
+        smooth animations, a lightbox gallery, and mobile-friendly navigation.
+      </p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/Lalit14187/pbl.c" target="_blank">
+          <i class="fa-brands fa-github"></i> Code
+        </a>
+        
+        </a>
+      </div>
+    </article>
+
+    <article class="assignment">
+      <h3>customer billing system</h3>
+      <p class="meta">C Language • File Handling • Structs</p>
+      <p>
+        A console-based supermarket billing application developed in C. It allows adding customer details, generating itemized bills, applying taxes and discounts, and printing receipts. Data is stored using file handling for record keeping and retrieval.
+      </p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/Lalit14187/pbl.c" target="_blank">
+          <i class="fa-brands fa-github"></i> Code
+        </a>
+        
+        
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+    <!-- ASSIGNMENTS -->
+   <section id="assignments" aria-label="Assignments section">
+  <h2 class="section-title" data-aos="fade-right">Assignments</h2>
+  <p class="section-sub" data-aos="fade-right" data-aos-delay="80">
+    Hand-picked coursework & PBLs with brief descriptions.
+  </p>
+
+  <div class="cards" data-aos="fade-up">
+
+    <!-- Handwritten Assignment PDF -->
+   <article class="assignment">
+    <h3>Handwritten Assignment</h3>
+    <p class="meta">Submitted Work • PDF Format</p>
+   <p>
+    This is my handwritten assignment submission scanned and compiled into a PDF document for evaluation.
+    </p>
+   <a href="handwritten_assignment.pdf" class="btn" target="_blank">
+    📄 View Handwritten Assignment
+   </a>
+  </article>
+    
+    <!-- E-Portfolio -->
+    <article class="assignment">
+      <h3>E-Portfolio</h3>
+      <p class="meta">Built an E-Portfolio using HTML, CSS, JavaScript.</p>
+      <p>Developed an E-Portfolio website to present academic details, projects, skills, and achievements using HTML, CSS, and JavaScript.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/Lalit14187/pbl.c" target="_blank" title="View on GitHub">
+          <i class="fab fa-github"></i> Code
+        </a>
+      </div>
+    </article>
+
+    <!-- LinkedIn Profile -->
+    <article class="assignment">
+      <h3>LinkedIn Profile</h3>
+      <p class="meta">Created a skills showcase through profile sections.</p>
+      <p>Created a LinkedIn profile to showcase academics, skills, projects, and professional interests.</p>
+      <div class="cta">
+        <a href="https://www.linkedin.com/in/lalit-singh-723104282?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
+           target="_blank" class="link-btn">
+          <i class="fab fa-linkedin"></i> View My LinkedIn
+        </a>
+      </div>
+    </article>
+     
+    <!-- 💡 PPT Presentation -->
+    <article class="assignment">
+      <h3>Presentation (PPT)</h3>
+      <p class="meta">Academic Presentation • PPT Format</p>
+      <p>
+        group presentation based on the topic "poverty and employment in India".
+      </p>
+      <a href="pese ppt.pdf" class="btn" target="_blank">
+        🎤 View Presentation
+      </a>
+    </article>
+
+    <!-- Self Introduction Video -->
+    <article class="assignment">
+      <h3>Self Introduction Video</h3>
+      <p class="meta">Self• Introduction • Portfolio</p>
+      <div class="desc-box">
+        <video controls width="100%">
+          <source src="compressed-video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p class="video-desc">
+          A short self-introduction video showcasing background, skills, and goals.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- Font Awesome (icons for GitHub & LinkedIn) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  .link-btn {
+    display: inline-block;
+    background: #0077b5;   /* LinkedIn blue */
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s;
+  }
+
+  .link-btn:hover {
+    background: #005582;
+  }
+
+  .desc-box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .desc-box video {
+    border-radius: 10px;
+    max-height: 300px;
+    margin-bottom: 8px;
+  }
+
+  .video-desc {
+    font-size: 0.9rem;
+    color: #444;
+  }
+</style>
+
+    
+    <!-- GALLERY -->
+<section id="gallery" aria-label="Gallery section">
+  <h2 class="section-title" data-aos="fade-right">Gallery</h2>
+  <p class="section-sub" data-aos="fade-right" data-aos-delay="80">
+    Moments from projects, events, and wins.
+  </p>
+
+  <div class="gallery" data-aos="zoom-in-up">
+    <!-- Image with description -->
+    <figure>
+      <img src="20250818_191018_056.jpg" alt="Project screenshot 1" />
+      <figcaption>“Volunteered in a blood donation drive, supporting organization, donor coordination, and contributing towards a social cause.”</figcaption>
+    </figure>
+
+    <figure>
+      <img src="Screenshot 2025-08-13 092933.png" alt="Project screenshot 2" />
+      <figcaption>“Developed a Customer Billing System in C that manages customer details, generates bills, calculates totals with taxes and discounts, and streamlines supermarket transactions using file handling and structures.”</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+    <!-- CERTIFICATES -->
+    <section id="certificates" aria-label="Certificates section">
+      <h2 class="section-title" data-aos="fade-right">Certificates</h2>
+      <p class="section-sub" data-aos="fade-right" data-aos-delay="80">Courses & achievements with short notes.</p>
+      <div class="certs" data-aos="fade-up">
+        <div class="cert">
+          <h4>Techrithi 2.0 Participation Certificate</h4>
+          <p>“Awarded for participation in TechRithi Coding Event, recognizing problem-solving skills, learning, and enthusiasm for technology.” </p>
+          <div class="gallery" data-aos="zoom-in-up">
+        <!-- Replace the src with your images -->
+        <img src="1.png" alt="Project screenshot 1" />
+      </div>
+        </div>
+        <div class="cert">
+          <h4>blood donations participation</h4>
+          <p>“Awarded for voluntary blood donation, acknowledging contribution towards saving lives and serving the community.”</p>
+          <div class="gallery" data-aos="zoom-in-up">
+        <!-- Replace the src with your images -->
+        <img src="bd.cert.jpg" alt="Project screenshot 1" />
+      </div>
+        </div>
+        <div class="cert">
+          <h4>Uttrakhand SFA Championship</h4>
+          <p>“Recognized for participation in the SFA Uttarakhand Badminton Championship, demonstrating skill, discipline, and sportsmanship.”</p>
+          
+          <div class="gallery" data-aos="zoom-in-up">
+        <!-- Replace the src with your images -->
+        <img src="WhatsApp Image 2025-08-18 at 21.29.00_b6d9c1f5.jpg"Project screenshot 1/>
+      </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© <span id="year"></span> Lalit Bisht • All rights reserved</div>
+    <div class="socials">
+      <a class="icon-btn" href="https://www.linkedin.com/in/lalit-singh-723104282?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a class="icon-btn" href="https://github.com/" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a class="icon-btn" href="mailto:lalit97584@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <img src="" alt="preview" />
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    // AOS init
+    AOS.init({ duration: 900, once: true, offset: 80 });
+
+    // Mobile menu toggle
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+
+    // Active link highlight on scroll
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = '#' + entry.target.id;
+          links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')===id));
+        }
+      })
+    },{ rootMargin:'-50% 0px -50% 0px', threshold:0 });
+    sections.forEach(sec=>sec && observer.observe(sec));
+
+    // Animate skill bars when visible
+    const bars = document.querySelectorAll('.bar span');
+    const barObserver = new IntersectionObserver((ents)=>{
+      ents.forEach(e=>{
+        if(e.isIntersecting){
+          const el = e.target; const pct = el.dataset.skill || 0; el.style.width = pct + '%';
+          barObserver.unobserve(el);
+        }
+      })
+    },{threshold:.4});
+    bars.forEach(b=>barObserver.observe(b));
+
+    // Lightbox for gallery
+    const lb = document.getElementById('lightbox');
+    document.querySelectorAll('.gallery img').forEach(img=>{
+      img.addEventListener('click',()=>{ lb.classList.add('open'); lb.querySelector('img').src = img.src; });
+    });
+    lb.addEventListener('click',()=> lb.classList.remove('open'));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // tsParticles config: subtle stars + links
+    (async () => {
+      await tsParticles.load({ id: 'tsparticles', options: {
+        fullScreen: { enable: false },
+        background: { color: 'transparent' },
+        fpsLimit: 60,
+        particles: {
+          number: { value: 55, density: { enable: true, area: 900 } },
+          color: { value: ['#67e8f9','#a78bfa','#22d3ee'] },
+          shape: { type: 'circle' },
+          opacity: { value: 0.35 },
+          size: { value: { min: 1, max: 3 } },
+          links: { enable: true, distance: 140, opacity: 0.2 },
+          move: { enable: true, speed: .8, direction: 'none', outModes: { default: 'out' } }
+        },
+        interactivity: {
+          events: { onHover: { enable: true, mode: 'grab' }, onClick: { enable: true, mode: 'push' } },
+          modes: { grab: { distance: 160, links: { opacity: .45 } }, push: { quantity: 2 } }
+        },
+        detectRetina: true
+      }});
+    })();
+  </script>
+</body>
+</html>
